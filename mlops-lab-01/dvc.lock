@@ -1,0 +1,91 @@
+schema: '2.0'
+stages:
+  generate:
+    cmd: python src/generate_data.py
+    deps:
+    - path: src/generate_data.py
+      hash: md5
+      md5: c29e4cc86846636fc22322fecb374706
+      size: 5550
+    outs:
+    - path: data/raw.csv
+      hash: md5
+      md5: 2d437cfb499ba29a82254ef1b3359d95
+      size: 2861
+  prepare:
+    cmd: python src/prepare_data.py
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: 2d437cfb499ba29a82254ef1b3359d95
+      size: 2861
+    - path: src/prepare_data.py
+      hash: md5
+      md5: c1aaced7044adc1be34a648a5719f676
+      size: 6441
+    outs:
+    - path: data/processed.csv
+      hash: md5
+      md5: 2d437cfb499ba29a82254ef1b3359d95
+      size: 2861
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed.csv
+      hash: md5
+      md5: 2d437cfb499ba29a82254ef1b3359d95
+      size: 2861
+    - path: src/pipeline_utils.py
+      hash: md5
+      md5: 9fa68a4d3cf5235ef97bfcf4b50f7a32
+      size: 1164
+    - path: src/train.py
+      hash: md5
+      md5: 7cb32de887b0d00dd1479e42922705b4
+      size: 4932
+    outs:
+    - path: data/splits
+      hash: md5
+      md5: a65d54b8c40494b98167d431fbffaaf5.dir
+      size: 3007
+      nfiles: 3
+    - path: models/candidate.joblib
+      hash: md5
+      md5: 5b5566486ea32ebe495e48e6c39ef9dc
+      size: 3601
+    - path: registry/candidate.json
+      hash: md5
+      md5: 8c1238095a513d349c81cfbe6fee2861
+      size: 833
+    - path: registry/train_stats.json
+      hash: md5
+      md5: 1bf8dc291205c1a29c362220b0689e4a
+      size: 389
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/splits/test.csv
+      hash: md5
+      md5: a0598b3be1e9675675481bcae6512af2
+      size: 774
+    - path: models/candidate.joblib
+      hash: md5
+      md5: 5b5566486ea32ebe495e48e6c39ef9dc
+      size: 3601
+    - path: registry/candidate.json
+      hash: md5
+      md5: 8c1238095a513d349c81cfbe6fee2861
+      size: 833
+    - path: src/evaluate.py
+      hash: md5
+      md5: 9da5f6ecb8cfd60186f49c08aa8ed37e
+      size: 2652
+    - path: src/pipeline_utils.py
+      hash: md5
+      md5: 9fa68a4d3cf5235ef97bfcf4b50f7a32
+      size: 1164
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 4e2f936ff9c38c948a9fe9b5fa406c44
+      size: 637
