@@ -259,9 +259,20 @@ def predict(req: PredictRequest) -> dict[str, Any]:
     Exceptions
     ----------
     HTTPException
+        - 422 si plan_type ou region est vide,
         - 500 si le modèle ne peut pas être chargé,
         - 400 si une erreur survient lors de la prédiction.
     """
+    # Validation des champs catégoriels (refuse les valeurs vides)
+    plan_type = req.plan_type.strip().lower()
+    region = req.region.strip().upper()
+    if not plan_type or not region:
+        raise HTTPException(
+            status_code=422,
+            detail="Requête invalide : 'plan_type' et 'region' ne doivent pas être vides.",
+        )
+
+
     try:
         model_name, model = load_model_if_needed()
     except Exception as exc:
@@ -277,8 +288,8 @@ def predict(req: PredictRequest) -> dict[str, Any]:
         "tenure_months": req.tenure_months,
         "num_complaints": req.num_complaints,
         "avg_session_minutes": req.avg_session_minutes,
-        "plan_type": req.plan_type.strip().lower(),
-        "region": req.region.strip().upper(),
+        "plan_type": plan_type,
+        "region": region,
     }
 
 
