@@ -1,4 +1,4 @@
-﻿__pycache__/
+__pycache__/
 *.pyc
 venv/
 .venv/
@@ -6,5 +6,3 @@ venv_mlops/
 .env
 .ipynb_checkpoints/
 logs/
-models/
-data/
